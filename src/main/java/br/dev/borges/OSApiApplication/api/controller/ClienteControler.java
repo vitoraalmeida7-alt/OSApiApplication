@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 
 import org.springframework.web.bind.annotation.RestController;
 import br.dev.borges.OSApiApplication.domain.repository.ClienteRepository;
+import br.dev.borges.OSApiApplication.domain.service.ClienteService;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Optional;
@@ -22,6 +23,9 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 @RestController
 public class ClienteControler 
 {
+    @Autowired
+    private ClienteService clienteService;
+    
     @Autowired
     private ClienteRepository clienteRepository;
     
@@ -53,20 +57,21 @@ public class ClienteControler
     @ResponseStatus(HttpStatus.CREATED)
     public Cliente adicionar(@Valid @RequestBody Cliente cliente)
     {
-        return clienteRepository.save(cliente);
+        return clienteService.salvar(cliente);
     }
     
     
     @PutMapping("/clientes/{clienteID}")
     public ResponseEntity<Cliente> atualizar(@Valid @PathVariable Long clienteID,
-            @RequestBody Cliente cliente){
+            @RequestBody Cliente cliente)
+    {
      
         if(!clienteRepository.existsById(clienteID)){
             return ResponseEntity.notFound().build();
         }
         
         cliente.setId(clienteID);
-        cliente = clienteRepository.save(cliente);
+        cliente = clienteService.salvar(cliente);
         return ResponseEntity.ok(cliente);
     }
     
@@ -78,7 +83,7 @@ public class ClienteControler
             return ResponseEntity.notFound().build();
         }
         
-        clienteRepository.deleteById(clienteID);
+        clienteService.excluir(clienteID);
         return ResponseEntity.noContent().build();
     }
 }

@@ -10,5 +10,5 @@ public interface ClienteRepository extends JpaRepository<Cliente, Long> {
     
     List<Cliente> findByNome(String Nome);
     List<Cliente> findByNomeContaining(String Nome);
-    
+    Cliente findByEmail(String email);
 }
